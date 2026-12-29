@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisionAI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b16;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#151526;border-bottom:1px solid #303047}
+.logo{font-size:24px;font-weight:bold;color:#a78bfa}
+main{max-width:850px;margin:auto;padding:24px 18px}
+h1{font-size:32px}
+p{color:#aaa}
+.panel{background:#17172a;border:1px solid #34344d;border-radius:16px;padding:20px;margin-top:20px}
+textarea{width:100%;height:120px;background:#0e0e1d;color:white;border:1px solid #454565;border-radius:10px;padding:14px;font-size:16px;resize:vertical}
+select{width:100%;padding:13px;background:#101020;color:white;border:1px solid #454565;border-radius:9px;margin-top:8px}
+button{background:#8b5cf6;color:white;border:0;padding:14px 20px;border-radius:10px;font-size:16px;font-weight:bold;width:100%;margin-top:18px}
+button:active{opacity:.8}
+.note{font-size:13px;line-height:1.6}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.feature{background:#202039;padding:16px;border-radius:12px}
+@media(max-width:420px){.features{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">✦ VisionAI Studio</div></header>
+<main>
+<h1>Create amazing videos with AI</h1>
+<p>Your creative world starts here.</p>
+
+<div class="panel">
+<h2>Text to Video</h2>
+<p>Describe the video you want to create.</p>
+<textarea id="prompt" placeholder="A beautiful African sunset over a peaceful village..."></textarea>
+
+<label for="style">Video style</label>
+<select id="style">
+<option>Cinematic</option>
+<option>Realistic</option>
+<option>Cartoon</option>
+<option>Animation</option>
+<option>Fantasy</option>
+</select>
+
+<button onclick="generate()">Generate Video</button>
+<p id="message" class="note">AI generation service not connected yet.</p>
+</div>
+
+<div class="panel">
+<h2>Explore AI tools</h2>
+<div class="features">
+<div class="feature">🎬<br>Text to Video</div>
+<div class="feature">🖼️<br>Image to Video</div>
+<div class="feature">🎨<br>AI Images</div>
+<div class="feature">🎙️<br>AI Voice</div>
+<div class="feature">💬<br>Subtitles</div>
+<div class="feature">✂️<br>Video Editing</div>
+</div>
+</div>
+</main>
+<script>
+function generate(){
+const prompt=document.getElementById("prompt").value.trim();
+const message=document.getElementById("message");
+if(!prompt){
+message.textContent="Please describe the video you want first.";
+return;
+}
+message.textContent="Your prompt is ready! We will connect the AI video generator in a later step.";
+}
+</script>
+</body>
+</html>
