@@ -2,79 +2,479 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VisionAI Studio</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b0b16;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#151526;border-bottom:1px solid #303047}
-.logo{font-size:24px;font-weight:bold;color:#a78bfa}
-main{max-width:850px;margin:auto;padding:24px 18px}
-h1{font-size:32px}
-p{color:#aaa}
-.panel{background:#17172a;border:1px solid #34344d;border-radius:16px;padding:20px;margin-top:20px}
-textarea{width:100%;height:120px;background:#0e0e1d;color:white;border:1px solid #454565;border-radius:10px;padding:14px;font-size:16px;resize:vertical}
-select{width:100%;padding:13px;background:#101020;color:white;border:1px solid #454565;border-radius:9px;margin-top:8px}
-button{background:#8b5cf6;color:white;border:0;padding:14px 20px;border-radius:10px;font-size:16px;font-weight:bold;width:100%;margin-top:18px}
-button:active{opacity:.8}
-.note{font-size:13px;line-height:1.6}
-.features{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.feature{background:#202039;padding:16px;border-radius:12px}
-@media(max-width:420px){.features{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>VisionAI Studio</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #0b0b18;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      padding: 25px 15px;
+      text-align: center;
+      background: #15132b;
+      border-bottom: 1px solid #30294e;
+    }
+
+    header h1 {
+      color: #a78bfa;
+      margin: 0;
+      font-size: 30px;
+    }
+
+    header p {
+      color: #bbb;
+    }
+
+    main {
+      width: 90%;
+      max-width: 750px;
+      margin: 30px auto;
+    }
+
+    .panel {
+      background: #17162b;
+      padding: 22px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      border: 1px solid #30294e;
+    }
+
+    h2 {
+      color: #c4b5fd;
+    }
+
+    textarea,
+    input,
+    select {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #514477;
+      background: #0d0c1c;
+      color: white;
+      font-size: 16px;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #8b5cf6;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #7c3aed;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .secondary {
+      background: #373052;
+    }
+
+    .message {
+      color: #c4b5fd;
+      overflow-wrap: anywhere;
+      line-height: 1.5;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .feature {
+      background: #211e3a;
+      padding: 20px 10px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      color: #888;
+      padding: 25px;
+    }
+  </style>
 </head>
+
 <body>
-<header><div class="logo">✦ VisionAI Studio</div></header>
-<main>
-<h1>Create amazing videos with AI</h1>
-<p>Your creative world starts here.</p>
 
-<div class="panel">
-<h2>Text to Video</h2>
-<p>Describe the video you want to create.</p>
-<textarea id="prompt" placeholder="A beautiful African sunset over a peaceful village..."></textarea>
+  <header>
+    <h1>VisionAI Studio</h1>
+    <p>Your creative AI video studio</p>
+  </header>
 
-<label for="style">Video style</label>
-<select id="style">
-<option>Cinematic</option>
-<option>Realistic</option>
-<option>Cartoon</option>
-<option>Animation</option>
-<option>Fantasy</option>
-</select>
+  <main>
 
-<button onclick="generate()">Generate Video</button>
-<p id="message" class="note">AI generation service not connected yet.</p>
-</div>
+    <!-- TEXT TO VIDEO -->
 
-<div class="panel">
-<h2>Explore AI tools</h2>
-<div class="features">
-<div class="feature">🎬<br>Text to Video</div>
-<div class="feature">🖼️<br>Image to Video</div>
-<div class="feature">🎨<br>AI Images</div>
-<div class="feature">🎙️<br>AI Voice</div>
-<div class="feature">💬<br>Subtitles</div>
-<div class="feature">✂️<br>Video Editing</div>
-</div>
-</div>
-</main>
-<script>
-function generate(){
-const prompt=document.getElementById("prompt").value.trim();
-const message=document.getElementById("message");
-if(!prompt){
-message.textContent="Please describe the video you want first.";
-return;
-}
-message.textContent="Your prompt is ready! We will connect the AI video generator in a later step.";
-}
-</script>
-const SUPABASE_URL = 
-"https://aqmrcjqfexgvsqoezjao.supabase.co";
-const SUPABASE_KEY = 
-"sb_publishable_KqfG_y6wVdIx0oNBtoZldA_a4euM5v6";
-</script>
+    <section class="panel">
+
+      <h2>Text to Video</h2>
+
+      <p>Describe the video you want AI to create.</p>
+
+      <textarea
+        id="prompt"
+        placeholder="Example: A beautiful futuristic city at sunset, cinematic camera movement..."
+      ></textarea>
+
+      <label for="style">Choose your video style</label>
+
+      <select id="style">
+        <option value="Cinematic">Cinematic</option>
+        <option value="Realistic">Realistic</option>
+        <option value="Anime">Anime</option>
+        <option value="3D Animation">3D Animation</option>
+        <option value="Cartoon">Cartoon</option>
+      </select>
+
+      <button id="generateButton" onclick="generateVideo()">
+        Generate Video
+      </button>
+
+      <p id="videoMessage" class="message"></p>
+
+    </section>
+
+
+    <!-- USER ACCOUNT -->
+
+    <section class="panel">
+
+      <h2>Your Account</h2>
+
+      <p>Create an account or log in to VisionAI Studio.</p>
+
+      <input
+        id="email"
+        type="email"
+        placeholder="Email address"
+        autocomplete="email"
+      >
+
+      <input
+        id="password"
+        type="password"
+        placeholder="Password (at least 6 characters)"
+        autocomplete="current-password"
+      >
+
+      <button id="signupButton" onclick="signUp()">
+        Create Account
+      </button>
+
+      <button
+        id="loginButton"
+        class="secondary"
+        onclick="logIn()"
+      >
+        Log In
+      </button>
+
+      <button
+        id="logoutButton"
+        class="secondary"
+        onclick="logOut()"
+      >
+        Log Out
+      </button>
+
+      <p id="authMessage" class="message"></p>
+
+    </section>
+
+
+    <!-- AI TOOLS -->
+
+    <section class="panel">
+
+      <h2>Our AI Tools</h2>
+
+      <div class="features">
+
+        <div class="feature">Text to Video</div>
+
+        <div class="feature">Image to Video</div>
+
+        <div class="feature">AI Images</div>
+
+        <div class="feature">AI Voice</div>
+
+        <div class="feature">Subtitles</div>
+
+        <div class="feature">Video Editing</div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 VisionAI Studio. All rights reserved.
+  </footer>
+
+
+  <!-- SUPABASE LIBRARY -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+  <!-- WEBSITE JAVASCRIPT -->
+
+  <script>
+
+    // SUPABASE CONNECTION
+
+    const SUPABASE_URL =
+      "https://aqmrcjqfexgvsqoezjao.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_KqfG_y6wVdIx0oNBtoZldA_a4euM5v6";
+
+    const supabaseClient =
+      window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+      );
+
+
+    // TEXT TO VIDEO PROMPT
+
+    function generateVideo() {
+
+      const prompt =
+        document.getElementById("prompt").value.trim();
+
+      const style =
+        document.getElementById("style").value;
+
+      const message =
+        document.getElementById("videoMessage");
+
+      if (!prompt) {
+
+        message.textContent =
+          "Please describe your video first.";
+
+        return;
+      }
+
+      message.textContent =
+        "Your " + style +
+        " video prompt is ready. Real AI video generation still needs to be connected.";
+
+    }
+
+
+    // CREATE ACCOUNT
+
+    async function signUp() {
+
+      const email =
+        document.getElementById("email").value.trim();
+
+      const password =
+        document.getElementById("password").value;
+
+      const message =
+        document.getElementById("authMessage");
+
+      if (!email || !password) {
+
+        message.textContent =
+          "Please enter your email and password.";
+
+        return;
+      }
+
+      if (password.length < 6) {
+
+        message.textContent =
+          "Your password must have at least 6 characters.";
+
+        return;
+      }
+
+      message.textContent = "Creating your account...";
+
+      try {
+
+        const { data, error } =
+          await supabaseClient.auth.signUp({
+            email: email,
+            password: password
+          });
+
+        if (error) {
+          throw error;
+        }
+
+        if (data.session) {
+
+          message.textContent =
+            "Your account has been created successfully!";
+
+        } else {
+
+          message.textContent =
+            "Account request received. Please check your email for a confirmation link.";
+
+        }
+
+      } catch (error) {
+
+        message.textContent =
+          "Sign-up error: " + error.message;
+
+      }
+
+    }
+
+
+    // LOG IN
+
+    async function logIn() {
+
+      const email =
+        document.getElementById("email").value.trim();
+
+      const password =
+        document.getElementById("password").value;
+
+      const message =
+        document.getElementById("authMessage");
+
+      if (!email || !password) {
+
+        message.textContent =
+          "Please enter your email and password.";
+
+        return;
+      }
+
+      message.textContent = "Logging in...";
+
+      try {
+
+        const { error } =
+          await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
+          });
+
+        if (error) {
+          throw error;
+        }
+
+        message.textContent =
+          "Welcome back! You are logged in.";
+
+      } catch (error) {
+
+        message.textContent =
+          "Login error: " + error.message;
+
+      }
+
+    }
+
+
+    // LOG OUT
+
+    async function logOut() {
+
+      const message =
+        document.getElementById("authMessage");
+
+      message.textContent = "Logging out...";
+
+      try {
+
+        const { error } =
+          await supabaseClient.auth.signOut();
+
+        if (error) {
+          throw error;
+        }
+
+        message.textContent =
+          "You have successfully logged out.";
+
+      } catch (error) {
+
+        message.textContent =
+          "Logout error: " + error.message;
+
+      }
+
+    }
+
+
+    // CHECK EXISTING LOGIN SESSION
+
+    async function checkSession() {
+
+      const message =
+        document.getElementById("authMessage");
+
+      try {
+
+        const { data, error } =
+          await supabaseClient.auth.getSession();
+
+        if (error) {
+          throw error;
+        }
+
+        if (data.session) {
+
+          message.textContent =
+            "You are already logged in.";
+
+        }
+
+      } catch (error) {
+
+        message.textContent =
+          "Connection error: " + error.message;
+
+      }
+
+    }
+
+    checkSession();
+
+  </script>
+
 </body>
 </html>
